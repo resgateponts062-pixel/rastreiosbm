@@ -68,33 +68,46 @@
   .sp-info{margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .sp-info b{font-family:var(--head);font-size:16px;font-weight:900;color:var(--tx)}
   .sp-info span{font-size:12px;color:var(--mut)}
+  .sp-addr{margin-top:6px;font-size:12px;color:#C8D3E3;display:flex;align-items:center;gap:5px}
+  .sp-addr .ic{color:var(--ok);width:14px;height:14px}
   .sp-btn{margin-top:12px;padding:13px 14px;font-size:14px}
 
-  /* ---------- Tela Inicial (Rastreio) ---------- */
-  .hero-mini{position:relative;height:185px;border-radius:24px;overflow:hidden;background:#0d1a2c;margin-bottom:20px;box-shadow:0 20px 40px -15px rgba(0,0,0,.6);border:1px solid var(--line)}
+  /* ---------- Tela Inicial (Rastreio + CEP) ---------- */
+  .hero-mini{position:relative;height:175px;border-radius:24px;overflow:hidden;background:#0d1a2c;margin-bottom:18px;box-shadow:0 20px 40px -15px rgba(0,0,0,.6);border:1px solid var(--line)}
   .hero-mini svg{position:absolute;inset:0;width:100%;height:100%}
   .hero-mini::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(8,18,31,.88) 100%)}
   .hero-badge{position:absolute;left:14px;bottom:14px;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
   .glass{background:rgba(8,18,31,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:6px 10px;font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:5px}
   .glass .ic{color:var(--acc)}
 
-  .home-head .h{font-size:32px;font-weight:900;line-height:1.05;margin-top:8px}
+  .home-head .h{font-size:30px;font-weight:900;line-height:1.05;margin-top:8px}
   .home-head .h em{font-style:normal;color:var(--acc)}
-  .home-head p{color:var(--mut);font-size:14.5px;margin-top:8px;line-height:1.45}
+  .home-head p{color:var(--mut);font-size:14px;margin-top:8px;line-height:1.45}
 
   .track-box{background:var(--s1);border:1px solid var(--line2);border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 16px 35px -12px rgba(0,0,0,.5)}
-  label.lb{display:block;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.9px;margin-bottom:8px}
+  label.lb{display:block;font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.9px;margin-bottom:7px}
+  .field-gap{margin-top:14px}
+  .row-2{display:grid;grid-template-columns:1.35fr .85fr;gap:10px;margin-top:14px}
   .inp{position:relative}
-  .inp .ic{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--acc);pointer-events:none}
-  input{width:100%;padding:17px 16px 17px 46px;border-radius:14px;border:1.5px solid var(--line2);background:var(--bg);color:var(--tx);font-family:var(--head);font-stretch:115%;font-size:18px;font-weight:800;letter-spacing:1px;outline:none;transition:.18s;text-transform:uppercase}
+  .inp .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--acc);pointer-events:none}
+  input{width:100%;padding:16px 14px 16px 43px;border-radius:14px;border:1.5px solid var(--line2);background:var(--bg);color:var(--tx);font-family:var(--head);font-stretch:115%;font-size:17px;font-weight:800;letter-spacing:.8px;outline:none;transition:.18s;text-transform:uppercase}
   input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(245,165,36,.14)}
-  input::placeholder{color:var(--mut2);font-family:var(--body);font-size:15px;font-weight:500;letter-spacing:0;text-transform:none}
-  .err{color:var(--danger);font-size:12.5px;margin:8px 0 0 4px;display:none;align-items:center;gap:5px}
+  input::placeholder{color:var(--mut2);font-family:var(--body);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none}
+
+  /* Preview dinâmico do CEP (ViaCEP) */
+  .cep-preview{display:none;margin-top:10px;padding:11px 13px;border-radius:13px;background:rgba(43,212,125,.09);border:1px solid rgba(43,212,125,.3);font-size:12.5px;color:#C8F5DD;align-items:flex-start;gap:9px;line-height:1.4}
+  .cep-preview.show{display:flex;animation:fadeIn .25s ease}
+  .cep-preview.loading-cep{background:rgba(245,165,36,.09);border-color:rgba(245,165,36,.3);color:#FCE3B4}
+  .cep-preview .ic{color:var(--ok);flex:none;margin-top:1px}
+  .cep-preview.loading-cep .ic{color:var(--acc)}
+  .cep-preview b{display:block;color:var(--tx);font-size:13px}
+
+  .err{color:var(--danger);font-size:12.5px;margin:9px 0 0 4px;display:none;align-items:center;gap:5px}
 
   .hint-note{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line2);display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
   .hint-note .ic{color:var(--acc);flex:none}
 
-  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
   .feat{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:13px 8px;text-align:center}
   .feat .ic{color:var(--acc);margin:0 auto 6px;display:block}
   .feat b{display:block;font-size:12px;font-weight:700}
@@ -121,19 +134,43 @@
   .tc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative}
   .tc-code small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.1px;color:var(--mut)}
   .tc-code b{font-family:var(--head);font-stretch:115%;font-size:19px;font-weight:900;color:var(--tx);letter-spacing:.6px}
-  .badge-free{background:rgba(43,212,125,.14);border:1px solid rgba(43,212,125,.35);color:#5FE3A0;font-size:11px;font-weight:800;padding:6px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+  .badge-route{background:rgba(245,165,36,.15);border:1px solid rgba(245,165,36,.38);color:var(--acc2);font-size:11px;font-weight:800;padding:6px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
 
-  .eta-box{margin-top:16px;padding:14px;border-radius:16px;background:rgba(8,18,31,.65);border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+  .dest-strip{margin-top:13px;padding:11px 13px;border-radius:14px;background:rgba(8,18,31,.6);border:1px solid var(--line);display:flex;align-items:flex-start;gap:10px;position:relative}
+  .dest-strip .ic{color:var(--acc);margin-top:2px}
+  .dest-strip small{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut)}
+  .dest-strip b{display:block;font-size:13.5px;font-weight:700;color:var(--tx);margin-top:2px;line-height:1.35}
+  .dest-strip span{display:block;font-size:12px;color:var(--mut);margin-top:1px}
+
+  .eta-box{margin-top:12px;padding:14px;border-radius:16px;background:rgba(8,18,31,.65);border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
   .eta-item small{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--mut)}
   .eta-item small .ic{color:var(--acc);width:14px;height:14px}
-  .eta-item b{display:block;font-family:var(--head);font-stretch:110%;font-size:16.5px;font-weight:900;color:var(--tx);margin-top:5px}
-  .eta-item span{display:block;font-size:12px;color:var(--ok);font-weight:600;margin-top:2px}
+  .eta-item b{display:block;font-family:var(--head);font-stretch:110%;font-size:16px;font-weight:900;color:var(--tx);margin-top:5px}
+  .eta-item span{display:block;font-size:11.5px;color:var(--ok);font-weight:600;margin-top:2px}
 
   .cache-banner{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(43,212,125,.08);border:1px solid rgba(43,212,125,.24);color:#A8F0C9;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
   .cache-banner-left{display:flex;align-items:center;gap:7px}
   .cache-banner .ic{color:var(--ok);width:15px;height:15px}
   .refresh-mini{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--tx);border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;flex:none}
   .refresh-mini:active{transform:scale(.95)}
+
+  /* ---------- Mapa Simulado de Telemetria da Rota ---------- */
+  .map-card{background:var(--s1);border:1px solid var(--line2);border-radius:22px;overflow:hidden;margin-bottom:4px;box-shadow:0 16px 34px -14px rgba(0,0,0,.55)}
+  .map-head{padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);background:rgba(14,27,46,.92)}
+  .map-head-left{display:flex;align-items:center;gap:9px}
+  .map-live-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,165,36,.15);border:1px solid rgba(245,165,36,.35);color:var(--acc2);font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
+  .map-live-badge.arriving{background:rgba(43,212,125,.16);border-color:rgba(43,212,125,.42);color:#5FE3A0}
+  .map-eta-pill{font-family:var(--head);font-size:12.5px;font-weight:900;color:var(--tx);background:var(--s3);padding:5px 10px;border-radius:10px;border:1px solid var(--line2)}
+
+  .map-viewport{position:relative;height:215px;background:#07111E;overflow:hidden}
+  .map-viewport svg{width:100%;height:100%;display:block}
+  .map-hud{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(8,18,31,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .map-hud-info small{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--mut)}
+  .map-hud-info b{display:block;font-size:12.5px;font-weight:700;color:var(--tx);margin-top:1px}
+  .map-hud-stat{text-align:right;flex:none}
+  .map-hud-stat b{display:block;font-family:var(--head);font-size:14px;font-weight:900;color:var(--acc)}
+  .map-hud-stat.arriving b{color:var(--ok)}
+  .map-hud-stat span{display:block;font-size:10.5px;color:var(--mut)}
 
   .section-t{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px}
   .section-t .h{font-size:16px;font-weight:800}
@@ -192,20 +229,7 @@
 
   .btn-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(26,18,5,.25);border-top-color:var(--accInk);animation:rot .8s linear infinite}
   @keyframes rot{to{transform:rotate(360deg)}}
-
-  .modal{position:absolute;inset:0;background:rgba(2,6,12,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
-  .modal.show{display:flex;animation:fadeIn .25s ease}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-  .dialog{width:100%;max-width:375px;background:var(--s1);border:1px solid rgba(43,212,125,.35);border-radius:28px;padding:24px 20px 20px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.85);animation:popIn .38s cubic-bezier(.2,1.5,.4,1)}
-  @keyframes popIn{from{transform:scale(.85) translateY(16px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
-  .free-ring{width:84px;height:84px;border-radius:50%;margin:0 auto 16px;background:radial-gradient(circle,rgba(43,212,125,.22),transparent 70%);display:grid;place-items:center}
-  .free-ring div{width:62px;height:62px;border-radius:50%;background:linear-gradient(145deg,#4BE597,#1FB868);color:#052212;display:grid;place-items:center;box-shadow:0 10px 28px rgba(43,212,125,.45)}
-  .free-ring .ic{width:32px;height:32px;stroke-width:2.5}
-  .dialog .eyebrow{color:var(--ok);margin-bottom:6px}
-  .dialog .h{font-size:22px;font-weight:900;line-height:1.15;color:var(--tx)}
-  .dialog p{font-size:14px;color:#C8D3E3;margin-top:10px;line-height:1.5}
-  .alert-box{margin:16px 0 20px;background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.32);border-radius:14px;padding:12px 13px;font-size:12.5px;font-weight:600;color:#FFB8B8;display:flex;align-items:flex-start;gap:10px;text-align:left;line-height:1.4}
-  .alert-box .ic{color:var(--danger);flex:none;margin-top:1px}
 
   .toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 16px);transform:translate(-50%,-30px);background:#fff;color:#0A1628;padding:12px 16px;border-radius:14px;font-weight:600;font-size:13.5px;opacity:0;transition:.3s;pointer-events:none;z-index:12;white-space:nowrap;display:flex;align-items:center;gap:8px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
   .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -215,7 +239,7 @@
 <body>
 <div class="phone" id="phone">
 
-  <!-- ============ 1. TELA INICIAL · RASTREAMENTO ============ -->
+  <!-- ============ 1. TELA INICIAL · RASTREAMENTO + CEP ============ -->
   <section class="screen active" id="home">
     <div class="appbar">
       <div class="logo">
@@ -226,20 +250,20 @@
     </div>
 
     <div class="hero-mini">
-      <svg viewBox="0 0 390 185" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 390 175" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#0B1A30"/><stop offset=".6" stop-color="#223759"/><stop offset="1" stop-color="#D97E32"/>
           </linearGradient>
           <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2433"/><stop offset="1" stop-color="#090E16"/></linearGradient>
         </defs>
-        <rect width="390" height="185" fill="url(#sky)"/>
-        <circle cx="315" cy="95" r="38" fill="#FFC25C" opacity=".28"/>
-        <circle cx="315" cy="95" r="14" fill="#FFE7B0"/>
-        <path d="M0 118 C80 98 150 112 220 100 S330 92 390 104V140H0Z" fill="#231D2E"/>
-        <rect x="0" y="132" width="390" height="53" fill="url(#road)"/>
-        <g class="lane"><rect x="0" y="160" width="30" height="3.5" rx="2" fill="#F5A524" opacity=".85"/><rect x="64" y="160" width="30" height="3.5" rx="2" fill="#F5A524" opacity=".85"/><rect x="128" y="160" width="30" height="3.5" rx="2" fill="#F5A524" opacity=".85"/><rect x="192" y="160" width="30" height="3.5" rx="2" fill="#F5A524" opacity=".85"/><rect x="256" y="160" width="30" height="3.5" rx="2" fill="#F5A524" opacity=".85"/><rect x="320" y="160" width="30" height="3.5" rx="2" fill="#F5A524" opacity=".85"/><rect x="384" y="160" width="30" height="3.5" rx="2" fill="#F5A524" opacity=".85"/></g>
-        <g transform="translate(52 62) scale(.62)">
+        <rect width="390" height="175" fill="url(#sky)"/>
+        <circle cx="315" cy="90" r="38" fill="#FFC25C" opacity=".28"/>
+        <circle cx="315" cy="90" r="14" fill="#FFE7B0"/>
+        <path d="M0 112 C80 92 150 106 220 94 S330 86 390 98V134H0Z" fill="#231D2E"/>
+        <rect x="0" y="126" width="390" height="49" fill="url(#road)"/>
+        <g class="lane"><rect x="0" y="152" width="30" height="3.5" rx="2" fill="#F5A524" opacity=".85"/><rect x="64" y="152" width="30" height="3.5" rx="2" fill="#F5A524" opacity=".85"/><rect x="128" y="152" width="30" height="3.5" rx="2" fill="#F5A524" opacity=".85"/><rect x="192" y="152" width="30" height="3.5" rx="2" fill="#F5A524" opacity=".85"/><rect x="256" y="152" width="30" height="3.5" rx="2" fill="#F5A524" opacity=".85"/><rect x="320" y="152" width="30" height="3.5" rx="2" fill="#F5A524" opacity=".85"/><rect x="384" y="152" width="30" height="3.5" rx="2" fill="#F5A524" opacity=".85"/></g>
+        <g transform="translate(52 56) scale(.62)">
           <rect x="0" y="8" width="210" height="104" rx="6" fill="#E8EEF5"/>
           <rect x="16" y="42" width="178" height="36" rx="4" fill="#0E1B2E"/>
           <text x="105" y="66" text-anchor="middle" style="font-family:Archivo,sans-serif;font-weight:900;font-size:15px;fill:#fff;letter-spacing:1px">NEXCARGO LOG</text>
@@ -253,7 +277,7 @@
         </g>
       </svg>
       <div class="hero-badge">
-        <div class="glass"><svg class="ic sm"><use href="#i-shield"/></svg>Carga Rastreada</div>
+        <div class="glass"><svg class="ic sm"><use href="#i-pin"/></svg>Rota por CEP</div>
         <div class="glass"><svg class="ic sm"><use href="#i-qr"/></svg>Liberação Validada</div>
       </div>
     </div>
@@ -261,18 +285,22 @@
     <div class="home-head">
       <div class="eyebrow">Central de Rastreamento</div>
       <h1 class="h">Acompanhe sua <em>entrega</em><br>em tempo real.</h1>
-      <p>Informe o código exclusivo do seu pedido para calcular automaticamente a data de amanhã, horário e etapas da rota.</p>
+      <p>Informe o código do pedido, seu CEP e o número da residência para traçar o trajeto ao vivo até o seu endereço.</p>
     </div>
 
     <!-- Perfil / Cache Local Salvo -->
     <div class="saved-profile" id="savedProfileBox">
       <div class="sp-top">
-        <div class="sp-badge"><svg class="ic sm"><use href="#i-check"/></svg> Perfil Salvo neste Aparelho</div>
+        <div class="sp-badge"><svg class="ic sm"><use href="#i-check"/></svg> Rastreio Salvo neste Aparelho</div>
         <button type="button" class="sp-clear" onclick="clearSavedProfile()">Limpar cache</button>
       </div>
       <div class="sp-info">
         <b id="spCode">---</b>
         <span id="spDate">Previsão: Amanhã</span>
+      </div>
+      <div class="sp-addr" id="spAddrRow">
+        <svg class="ic"><use href="#i-pin"/></svg>
+        <span id="spAddr">Endereço cadastrado</span>
       </div>
       <button type="button" class="btn btn-ok sp-btn" onclick="openCachedProfile()">
         Continuar rastreio salvo <svg class="ic"><use href="#i-arrow"/></svg>
@@ -280,27 +308,55 @@
     </div>
 
     <div class="track-box">
-      <label class="lb" for="trackInput">Código Exclusivo do Pedido</label>
-      <div class="inp">
-        <svg class="ic"><use href="#i-search"/></svg>
-        <input id="trackInput" placeholder="Digite seu código exclusivo" maxlength="24" autocomplete="off">
+      <div>
+        <label class="lb" for="trackInput">Código Exclusivo do Pedido</label>
+        <div class="inp">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input id="trackInput" placeholder="Digite seu código exclusivo" maxlength="24" autocomplete="off">
+        </div>
       </div>
-      <div class="err" id="trackErr"><svg class="ic sm"><use href="#i-alert"/></svg><span>Código exclusivo inválido. Verifique com a central.</span></div>
 
-      <button class="btn btn-primary" style="margin-top:14px" onclick="startTracking()">
+      <div class="row-2">
+        <div>
+          <label class="lb" for="cepInput">CEP de Entrega</label>
+          <div class="inp">
+            <svg class="ic"><use href="#i-pin"/></svg>
+            <input id="cepInput" placeholder="00000-000" maxlength="9" inputmode="numeric" autocomplete="postal-code">
+          </div>
+        </div>
+        <div>
+          <label class="lb" for="numInput">Número</label>
+          <div class="inp">
+            <svg class="ic"><use href="#i-home"/></svg>
+            <input id="numInput" placeholder="Ex: 120" maxlength="10" autocomplete="address-line2">
+          </div>
+        </div>
+      </div>
+
+      <div class="cep-preview" id="cepPreview">
+        <svg class="ic sm"><use href="#i-pin"/></svg>
+        <div>
+          <b id="cepPreviewTitle">Buscando endereço...</b>
+          <span id="cepPreviewSub">Aguarde a consulta automática do CEP</span>
+        </div>
+      </div>
+
+      <div class="err" id="trackErr"><svg class="ic sm"><use href="#i-alert"/></svg><span id="trackErrText">Preencha os dados corretamente.</span></div>
+
+      <button class="btn btn-primary" style="margin-top:15px" id="btnTrackStart" onclick="startTracking()">
         Rastrear encomenda <svg class="ic"><use href="#i-arrow"/></svg>
       </button>
 
       <div class="hint-note">
         <svg class="ic sm"><use href="#i-shield"/></svg>
-        <span>Seu progresso, QR Code e chave ficam salvos localmente no navegador.</span>
+        <span>Endereço, trajeto no mapa, QR Code e chave ficam salvos localmente.</span>
       </div>
     </div>
 
     <div class="features">
-      <div class="feat"><svg class="ic lg"><use href="#i-clock"/></svg><b>Horário Exato</b><span>janela prevista</span></div>
+      <div class="feat"><svg class="ic lg"><use href="#i-pin"/></svg><b>Rota via CEP</b><span>mapa até sua casa</span></div>
+      <div class="feat"><svg class="ic lg"><use href="#i-clock"/></svg><b>Tempo Real</b><span>contagem regressiva</span></div>
       <div class="feat"><svg class="ic lg"><use href="#i-qr"/></svg><b>Chave Segura</b><span>leitura na entrega</span></div>
-      <div class="feat"><svg class="ic lg"><use href="#i-shield"/></svg><b>Zero Antecipado</b><span>pague na entrega</span></div>
     </div>
   </section>
 
@@ -311,40 +367,48 @@
       <div class="radar-ring"></div>
       <div class="radar-core"><svg class="ic"><use href="#i-truck"/></svg></div>
     </div>
-    <h2 class="h" id="loadTitle">Atualizando...</h2>
-    <p class="sub" id="loadSub">Aguarde, calculando janela e etapas da rota...</p>
+    <h2 class="h" id="loadTitle">Localizando endereço...</h2>
+    <p class="sub" id="loadSub">Consultando CEP e traçando rota do veículo...</p>
     <div class="bar"><i id="loadBar"></i></div>
     <div class="load-code" id="loadCodeDisplay">VALIDANDO CÓDIGO</div>
   </section>
 
-  <!-- ============ 3. TELA DE RESULTADO DO RASTREIO ============ -->
+  <!-- ============ 3. TELA DE RESULTADO DO RASTREIO + MAPA ============ -->
   <section class="screen" id="result">
     <div class="appbar">
       <div class="icon-btn" onclick="goHome()"><svg class="ic"><use href="#i-left"/></svg></div>
       <div class="title-block"><div class="h">Status da Entrega</div><small id="resConsultStamp">Atualizado agora mesmo</small></div>
-      <div class="icon-btn" style="margin-left:auto" onclick="openFreeModal()" title="Aviso de Segurança"><svg class="ic" style="color:var(--ok)"><use href="#i-shield"/></svg></div>
     </div>
 
-    <!-- Card Principal (Somente Data e Horário, sem nome de produto) -->
+    <!-- Card Principal com Endereço do Cliente + Data e Horário -->
     <div class="track-card">
       <div class="tc-top">
         <div class="tc-code">
           <small>Código Consultado</small>
           <b id="resCode">---</b>
         </div>
-        <div class="badge-free"><svg class="ic sm"><use href="#i-shield"/></svg>Sem Cobrança Antecipada</div>
+        <div class="badge-route"><svg class="ic sm"><use href="#i-truck"/></svg><span id="resRouteBadge">Rota Programada</span></div>
+      </div>
+
+      <div class="dest-strip">
+        <svg class="ic"><use href="#i-pin"/></svg>
+        <div>
+          <small>Endereço de Destino</small>
+          <b id="resAddressLine">---</b>
+          <span id="resAddressCity">---</span>
+        </div>
       </div>
 
       <div class="eta-box">
         <div class="eta-item">
           <small><svg class="ic"><use href="#i-calendar"/></svg>Data Prevista</small>
           <b id="resDate">Amanhã, --/--/----</b>
-          <span>Dia seguinte à consulta</span>
+          <span id="resDateSub">Dia seguinte à consulta</span>
         </div>
         <div class="eta-item">
-          <small><svg class="ic"><use href="#i-clock"/></svg>Horário Estimado</small>
-          <b id="resTime">14:00 às 17:30</b>
-          <span>Janela de entrega</span>
+          <small><svg class="ic"><use href="#i-clock"/></svg>Horário Previsto</small>
+          <b id="resTime">17:00</b>
+          <span id="resTimeSub">Janela: 16:30 às 17:30</span>
         </div>
       </div>
 
@@ -353,7 +417,98 @@
           <svg class="ic"><use href="#i-check"/></svg>
           <span id="cacheStatusText">Salvo no cache deste aparelho</span>
         </div>
-        <button type="button" class="refresh-mini" onclick="refreshSchedule()">Atualizar p/ amanhã</button>
+        <button type="button" class="refresh-mini" onclick="refreshSchedule()">Recalcular rota</button>
+      </div>
+    </div>
+
+    <!-- Mapinha com Simulação do Caminhão até o Endereço -->
+    <div class="section-t">
+      <div class="h">Mapa da Rota ao Vivo</div>
+      <small id="mapSubLabel">Centro de Distribuição → Destino</small>
+    </div>
+
+    <div class="map-card">
+      <div class="map-head">
+        <div class="map-head-left">
+          <div class="map-live-badge" id="mapLiveBadge"><i class="pulse-dot"></i><span id="mapBadgeText">EM ROTA</span></div>
+        </div>
+        <div class="map-eta-pill" id="mapEtaPill">Chega em --</div>
+      </div>
+
+      <div class="map-viewport">
+        <svg viewBox="0 0 390 215" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="cityGrid" width="26" height="26" patternUnits="userSpaceOnUse">
+              <path d="M 26 0 L 0 0 0 26" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            </pattern>
+            <linearGradient id="routeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#2BD47D"/>
+              <stop offset="100%" stop-color="#F5A524"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Fundo urbano estilizado -->
+          <rect width="390" height="215" fill="#07111E"/>
+          <rect width="390" height="215" fill="url(#cityGrid)"/>
+
+          <!-- Quadras / parques estilizados -->
+          <rect x="24" y="20" width="76" height="44" rx="8" fill="#0C1B2E" stroke="rgba(255,255,255,0.04)"/>
+          <rect x="122" y="16" width="92" height="36" rx="8" fill="#0C1B2E" stroke="rgba(255,255,255,0.04)"/>
+          <rect x="248" y="24" width="110" height="46" rx="8" fill="#0D2229" stroke="rgba(43,212,125,0.08)"/>
+          <rect x="28" y="112" width="88" height="48" rx="8" fill="#0C1B2E" stroke="rgba(255,255,255,0.04)"/>
+          <rect x="176" y="108" width="98" height="44" rx="8" fill="#0C1B2E" stroke="rgba(255,255,255,0.04)"/>
+
+          <!-- Vias secundárias -->
+          <path d="M0 78 H390 M0 165 H390 M112 0 V215 M232 0 V215" stroke="rgba(255,255,255,0.055)" stroke-width="6" fill="none"/>
+
+          <!-- Trajeto completo (base tracejada) -->
+          <path id="routeBasePath" d="M 46 150 C 95 148, 118 92, 178 90 C 236 88, 255 48, 336 46"
+                fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="6" stroke-linecap="round" stroke-dasharray="7 7"/>
+
+          <!-- Trajeto já percorrido pelo caminhão -->
+          <path id="routeProgressPath" d="M 46 150 C 95 148, 118 92, 178 90 C 236 88, 255 48, 336 46"
+                fill="none" stroke="url(#routeGrad)" stroke-width="5" stroke-linecap="round"/>
+
+          <!-- Ponto de Origem: Base NexCargo -->
+          <g transform="translate(46, 150)">
+            <circle r="11" fill="rgba(43,212,125,0.18)"/>
+            <circle r="5.5" fill="#2BD47D" stroke="#08121F" stroke-width="2"/>
+            <rect x="-18" y="10" width="54" height="16" rx="5" fill="rgba(8,18,31,0.9)" stroke="rgba(43,212,125,0.35)"/>
+            <text x="9" y="21" text-anchor="middle" style="font-family:Inter,sans-serif;font-weight:700;font-size:8.5px;fill:#A8F0C9">BASE CD</text>
+          </g>
+
+          <!-- Ponto de Destino: Endereço do Cliente -->
+          <g transform="translate(336, 46)">
+            <circle r="18" fill="rgba(245,165,36,0.16)"/>
+            <circle r="8" fill="#F5A524" stroke="#08121F" stroke-width="2.5"/>
+            <circle r="2.8" fill="#08121F"/>
+            <rect x="-56" y="-29" width="84" height="17" rx="6" fill="#F5A524"/>
+            <text id="mapPinLabel" x="-14" y="-17.5" text-anchor="middle" style="font-family:Archivo,sans-serif;font-weight:900;font-size:8.5px;fill:#1A1205">SEU ENDEREÇO</text>
+          </g>
+
+          <!-- Caminhão Animado na Rota -->
+          <g id="truckMarker" transform="translate(46, 150)">
+            <circle r="19" fill="rgba(245,165,36,0.24)"/>
+            <circle r="13.5" fill="#0E1B2E" stroke="#F5A524" stroke-width="2.4"/>
+            <g transform="translate(-8.5, -8.5) scale(0.72)" stroke="#F5A524" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 6.5h11.5v9.5H2z"/>
+              <path d="M13.5 9.5h4.2l3.3 3.6v2.9h-7.5"/>
+              <circle cx="6.5" cy="17.5" r="1.9"/>
+              <circle cx="17.5" cy="17.5" r="1.9"/>
+            </g>
+          </g>
+        </svg>
+
+        <div class="map-hud">
+          <div class="map-hud-info">
+            <small id="mapHudEyebrow">Status do Veículo</small>
+            <b id="mapHudTitle">Preparando saída para o endereço</b>
+          </div>
+          <div class="map-hud-stat" id="mapHudStat">
+            <b id="mapHudCountdown">-- min</b>
+            <span id="mapHudDist">restantes</span>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -365,7 +520,7 @@
 
     <div class="timeline" id="routeTimeline"></div>
 
-    <!-- Status Inferior: Validação Digital (QR Code Visual + Copia e Cola EMV/Pix Fictício + Envio ao Entregador) -->
+    <!-- Status Inferior: Validação Digital (QR Code Visual + Copia e Cola + Envio ao Entregador) -->
     <div class="pending-card" id="pendingBox">
       <div class="pc-head">
         <div class="pc-ic" id="pendingIcon"><svg class="ic lg"><use href="#i-qr"/></svg></div>
@@ -374,7 +529,7 @@
           <b id="pendingTitle">Liberação exclusiva na entrega</b>
         </div>
       </div>
-      <p id="pendingDesc">Para garantir a segurança, gere seu <strong>QR Code e código copia e cola de validação</strong> vinculados ao pedido e envie ao entregador. Com ele, o entregador validará a entrega e enviará o <strong>QR Code exclusivo</strong> para leitura no ato do recebimento. <strong>O pagamento é realizado somente no ato da entrega.</strong></p>
+      <p id="pendingDesc">Para garantir a segurança da entrega no seu endereço, gere seu <strong>QR Code e código copia e cola de validação</strong> vinculados ao pedido e envie ao entregador. No ato do recebimento, o entregador validará o protocolo com você.</p>
 
       <button class="btn btn-primary" id="btnValidate" onclick="generateValidationKey()">
         <svg class="ic"><use href="#i-key"/></svg> Gerar QR Code e código para o entregador
@@ -392,7 +547,7 @@
           </div>
         </div>
 
-        <!-- Código Copia e Cola Estilo EMV / BR Code Fictício -->
+        <!-- Código Copia e Cola -->
         <div class="emv-box">
           <div class="emv-head">
             <small><svg class="ic sm"><use href="#i-qr"/></svg> Código Copia e Cola (Chave Digital)</small>
@@ -405,8 +560,8 @@
 
         <div class="steps-guide">
           <div><span class="num">1</span><span>Copie ou envie este código copia e cola ao entregador responsável pela sua rota.</span></div>
-          <div><span class="num">2</span><span>Após receber o código, <strong>o entregador enviará o QR Code exclusivo</strong> para você realizar a leitura no ato da entrega do equipamento.</span></div>
-          <div><span class="num">3</span><span>Conferido o equipamento, <strong>o pagamento é realizado somente no ato da entrega</strong>.</span></div>
+          <div><span class="num">2</span><span>Após receber o código, <strong>o entregador enviará o QR Code exclusivo</strong> para você realizar a leitura no ato do recebimento no endereço informado.</span></div>
+          <div><span class="num">3</span><span>Conferido o pedido no destino, a entrega é concluída com segurança.</span></div>
         </div>
 
         <button type="button" class="btn btn-wa" onclick="shareToDriver()">
@@ -417,23 +572,6 @@
 
     <button class="btn btn-ghost" style="margin-top:14px" onclick="goHome()">Consultar outro código / Início</button>
   </section>
-
-  <!-- ============ MODAL DE AVISO: NENHUM PAGAMENTO ANTECIPADO ============ -->
-  <div class="modal" id="freeModal" onclick="if(event.target===this)closeFreeModal()">
-    <div class="dialog">
-      <div class="free-ring"><div><svg class="ic"><use href="#i-shield"/></svg></div></div>
-      <div class="eyebrow">Segurança na Entrega</div>
-      <h3 class="h">Nenhum pagamento é solicitado antecipado</h3>
-      <p>O pagamento do produto é feito <strong>somente no ato da entrega</strong> no momento em que você receber o equipamento.</p>
-      <div class="alert-box">
-        <svg class="ic"><use href="#i-alert"/></svg>
-        <span>Aviso importante: nossa empresa nunca solicita Pix, transferências ou taxas antecipadas antes da entrega do pedido. Não pague nada adiantado.</span>
-      </div>
-      <button class="btn btn-ok" onclick="closeFreeModal()">
-        Entendi, ver dados da entrega <svg class="ic"><use href="#i-arrow"/></svg>
-      </button>
-    </div>
-  </div>
 
   <div class="toast" id="toast"><svg class="ic sm"><use href="#i-check"/></svg><span></span></div>
 </div>
@@ -454,6 +592,8 @@
     <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M19 4l2 2"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.4-6.5-11a6.5 6.5 0 1 1 13 0c0 5.6-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></symbol>
   </defs>
 </svg>
 
@@ -463,11 +603,14 @@
 
   /* Hash SHA-256 do código único exclusivo */
   const SECRET_CODE_HASH = "38a47d4797a027fa0587d2899c029904453c1fe531f97228e6da4d07a0befd99";
-  const CACHE_STORAGE_KEY = "NEXCARGO_LOGISTICA_PERFIL_CACHE_V1";
+  const CACHE_STORAGE_KEY = "NEXCARGO_LOGISTICA_PERFIL_CACHE_V2";
 
   let activeCode = "";
   let activeDriverPayload = "";
   let currentProfile = null;
+  let fetchedCepData = null;
+  let lastQueriedCep = "";
+  let mapTicker = null;
 
   async function sha256Hex(str) {
     if (window.crypto && window.crypto.subtle) {
@@ -483,7 +626,7 @@
     return (h >>> 0).toString(16).padStart(8, "0");
   }
 
-  /* Calcula CRC16-CCITT (0xFFFF) idêntico ao padrão BR Code / EMV */
+  /* Calcula CRC16-CCITT (0xFFFF) */
   function crc16CCITT(str) {
     let crc = 0xFFFF;
     for (let i = 0; i < str.length; i++) {
@@ -504,10 +647,10 @@
     return `${id}${len}${value}`;
   }
 
-  /* Gera string fictícia no formato exato de Copia e Cola BR Code / EMV */
-  function buildFictionalEmvCopiaECola(orderCode) {
+  /* Gera string no formato Copia e Cola BR Code / EMV */
+  function buildFictionalEmvCopiaECola(orderCode, cepClean = "") {
     const cleanCode = orderCode.replace(/[^A-Z0-9]/gi, '').toUpperCase();
-    const gui = emvTag('00', 'br.gov.bcb.pix.frete_gratis');
+    const gui = emvTag('00', 'br.gov.bcb.pix.simulado');
     const url = emvTag('25', `validador-entrega.nexcargologistica.com.br/qr/v2/auth-${cleanCode.toLowerCase()}`);
     const merchantAccount = emvTag('26', gui + url);
 
@@ -520,7 +663,7 @@
       emvTag('58', 'BR') +
       emvTag('59', 'NEXCARGO LOGISTICA LTDA') +
       emvTag('60', 'SAO PAULO') +
-      emvTag('62', emvTag('05', `LIB${cleanCode}`)) +
+      emvTag('62', emvTag('05', `LIB${cleanCode}${cepClean}`)) +
       '6304';
 
     return payloadWithoutCrc + crc16CCITT(payloadWithoutCrc);
@@ -550,7 +693,6 @@
     placeFinder(0, size - 7);
     placeFinder(size - 7, 0);
 
-    // Padrão de alinhamento interno
     for (let r = size - 9; r <= size - 5; r++) {
       for (let c = size - 9; c <= size - 5; c++) {
         reserved[r][c] = true;
@@ -560,7 +702,6 @@
       }
     }
 
-    // Faixas de sincronismo (timing patterns)
     for (let i = 8; i < size - 8; i++) {
       reserved[6][i] = true;
       grid[6][i] = i % 2 === 0 ? 1 : 0;
@@ -568,7 +709,6 @@
       grid[i][6] = i % 2 === 0 ? 1 : 0;
     }
 
-    // Hash determinístico para preencher os módulos de dados
     let h = 2166136261;
     for (let i = 0; i < seedText.length; i++) {
       h ^= seedText.charCodeAt(i);
@@ -604,7 +744,7 @@
     `;
   }
 
-  /* Animação suave da pista */
+  /* Animação suave da pista na tela inicial */
   (function(){
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const lane = document.querySelector('.lane');
@@ -621,60 +761,283 @@
   function formatFullDate(d){ return `${pad2(d.getDate())}/${pad2(d.getMonth() + 1)}/${d.getFullYear()}`; }
   function formatHHMM(d){ return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; }
 
-  /* Monta dinamicamente data de amanhã, horário estimado e etapas com base na data/hora atual */
-  function buildDynamicSchedule(code, existingKeyGenerated = false, existingPayload = "") {
+  /* ---------- API Gratuita de CEP (ViaCEP + fallback BrasilAPI) ---------- */
+  function formatCepMask(val) {
+    const digits = val.replace(/\D/g, '').slice(0, 8);
+    if (digits.length > 5) return `${digits.slice(0, 5)}-${digits.slice(5)}`;
+    return digits;
+  }
+
+  async function lookupCepFree(cepDigits) {
+    if (cepDigits.length !== 8) return null;
+    if (fetchedCepData && lastQueriedCep === cepDigits) return fetchedCepData;
+
+    const box = $('cepPreview');
+    const titleEl = $('cepPreviewTitle');
+    const subEl = $('cepPreviewSub');
+    box.className = 'cep-preview show loading-cep';
+    titleEl.textContent = 'Consultando CEP...';
+    subEl.textContent = `Buscando logradouro para ${formatCepMask(cepDigits)}`;
+
+    // 1. Tenta ViaCEP (gratuito, sem chave)
+    try {
+      const res = await fetch(`https://viacep.com.br/ws/${cepDigits}/json/`);
+      if (res.ok) {
+        const data = await res.json();
+        if (!data.erro) {
+          fetchedCepData = {
+            cep: formatCepMask(cepDigits),
+            cepDigits,
+            logradouro: data.logradouro || 'Logradouro identificado',
+            bairro: data.bairro || 'Centro',
+            localidade: data.localidade || '',
+            uf: data.uf || ''
+          };
+          lastQueriedCep = cepDigits;
+          showCepPreviewSuccess(fetchedCepData);
+          return fetchedCepData;
+        }
+      }
+    } catch (e) {}
+
+    // 2. Fallback BrasilAPI v2 (gratuito, sem chave)
+    try {
+      const res2 = await fetch(`https://brasilapi.com.br/api/cep/v2/${cepDigits}`);
+      if (res2.ok) {
+        const data2 = await res2.json();
+        fetchedCepData = {
+          cep: formatCepMask(cepDigits),
+          cepDigits,
+          logradouro: data2.street || 'Logradouro identificado',
+          bairro: data2.neighborhood || 'Centro',
+          localidade: data2.city || '',
+          uf: data2.state || ''
+        };
+        lastQueriedCep = cepDigits;
+        showCepPreviewSuccess(fetchedCepData);
+        return fetchedCepData;
+      }
+    } catch (e) {}
+
+    box.classList.remove('show');
+    fetchedCepData = null;
+    lastQueriedCep = "";
+    return null;
+  }
+
+  function showCepPreviewSuccess(info) {
+    const box = $('cepPreview');
+    const numVal = $('numInput').value.trim();
+    const numTxt = numVal ? `, nº ${numVal}` : '';
+    box.className = 'cep-preview show';
+    $('cepPreviewTitle').textContent = `${info.logradouro}${numTxt}`;
+    $('cepPreviewSub').textContent = `${info.bairro} · ${info.localidade}/${info.uf} · CEP ${info.cep}`;
+  }
+
+  $('cepInput').addEventListener('input', async (e) => {
+    $('trackErr').style.display = 'none';
+    const formatted = formatCepMask(e.target.value);
+    e.target.value = formatted;
+    const digits = formatted.replace(/\D/g, '');
+    if (digits.length === 8) {
+      await lookupCepFree(digits);
+    } else {
+      $('cepPreview').classList.remove('show');
+      fetchedCepData = null;
+      lastQueriedCep = "";
+    }
+  });
+
+  $('numInput').addEventListener('input', () => {
+    $('trackErr').style.display = 'none';
+    if (fetchedCepData) showCepPreviewSuccess(fetchedCepData);
+  });
+
+  $('trackInput').addEventListener('input', () => {
+    $('trackErr').style.display = 'none';
+  });
+
+  ['trackInput', 'cepInput', 'numInput'].forEach(id => {
+    $(id).addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        startTracking();
+      }
+    });
+  });
+
+  function showFormError(msg) {
+    $('trackErrText').textContent = msg;
+    $('trackErr').style.display = 'flex';
+  }
+
+  /* Monta cronograma dinâmico: 1 dia à frente com horário exato marcado (17:00) */
+  function buildDynamicSchedule(code, addressInfo, existingKeyGenerated = false, existingPayload = "") {
     const now = new Date();
     const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
     const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
 
-    const isMorning = now.getHours() < 12;
-    const deliveryWindow = isMorning ? '09:00 às 13:00' : '14:00 às 17:30';
-    const shortWindow = isMorning ? '09:00 - 13:00' : '14:00 - 17:30';
+    // Define horário alvo marcado às 17:00 do dia seguinte (1 dia à frente)
+    const targetDelivery = new Date(
+      tomorrow.getFullYear(),
+      tomorrow.getMonth(),
+      tomorrow.getDate(),
+      17, 0, 0, 0
+    );
 
     const step1Time = `${formatShortDate(yesterday)} · 16:20`;
     const step2Time = `Hoje · ${formatHHMM(now)}`;
-    const step3Time = `Amanhã · 08:15`;
-    const step4Time = `Amanhã · ${shortWindow}`;
+    const step3Time = `Amanhã · 15:40`;
+    const step4Time = `Amanhã · 17:00`;
 
     return {
       code,
-      driverPayload: existingPayload || buildFictionalEmvCopiaECola(code),
+      address: addressInfo,
+      driverPayload: existingPayload || buildFictionalEmvCopiaECola(code, addressInfo.cepDigits),
       keyGenerated: Boolean(existingKeyGenerated),
       savedAtISO: now.toISOString(),
+      targetDeliveryISO: targetDelivery.toISOString(),
       consultStamp: `Salvo às ${formatHHMM(now)}`,
       date: `Amanhã, ${formatFullDate(tomorrow)}`,
-      time: deliveryWindow,
-      region: 'NexCargo Logística · Dia Seguinte',
+      time: '17:00',
+      timeWindow: 'Janela: 16:30 às 17:30',
+      region: `${addressInfo.localidade}/${addressInfo.uf} · Unidade Destino`,
       steps: [
         {
           state: 'done',
-          title: 'Pedido faturado e registrado na base',
-          desc: 'Protocolo vinculado com pagamento exclusivo no ato da entrega.',
+          title: 'Pedido conferido e vinculado ao CEP',
+          desc: `Destino registrado: ${addressInfo.logradouro}, nº ${addressInfo.numero} (${addressInfo.cep}).`,
           time: step1Time
         },
         {
           state: 'done',
           title: 'Transferência programada para rota de amanhã',
-          desc: 'Carga conferida e separada para saída no dia seguinte.',
+          desc: `Carga alocada na base regional de ${addressInfo.localidade}/${addressInfo.uf}.`,
           time: step2Time
         },
         {
           state: 'now',
-          title: 'Saída para entrega no endereço',
-          desc: 'Veículo da frota programado para deslocamento na janela prevista.',
+          title: 'Rota programada até seu endereço',
+          desc: 'Veículo com telemetria ativa para chegada prevista às 17:00.',
           time: step3Time
         },
         {
           state: 'pending',
-          title: 'Entrega e leitura do QR Code',
-          desc: 'Entregador envia o QR Code mediante código de liberação; pagamento no ato.',
+          title: 'Chegada no destino e leitura do QR Code',
+          desc: 'Validação digital realizada no ato da entrega no endereço cadastrado.',
           time: step4Time
         }
       ]
     };
   }
 
-  /* Funções de Cache Local (localStorage) */
+  /* ---------- Cálculo Dinâmico do Caminhão no Mapa em Tempo Real ---------- */
+  function updateLiveMapSimulation(profile) {
+    if (!profile || !profile.targetDeliveryISO) return;
+
+    const now = new Date();
+    const target = new Date(profile.targetDeliveryISO);
+    const diffMs = target.getTime() - now.getTime();
+    const diffMins = Math.round(diffMs / 60000);
+
+    // Janela de aproximação final: últimos 90 minutos antes do horário marcado (ex: 16:20 para 17:00 = 40 min)
+    const approachWindowMins = 90;
+    let progress = 0.14; // Posição padrão enquanto está agendado para o dia seguinte
+    let badgeText = 'ROTA PROGRAMADA';
+    let etaPillText = `Amanhã · 17:00`;
+    let hudEyebrow = 'Previsão de Chegada';
+    let hudTitle = `Saída programada para ${profile.address.bairro}`;
+    let hudCountdown = 'Amanhã';
+    let hudDist = 'às 17:00';
+    let isArriving = false;
+
+    if (diffMins <= 0) {
+      // Já chegou no horário marcado
+      progress = 1.0;
+      isArriving = true;
+      badgeText = 'NO LOCAL';
+      etaPillText = 'Chegou ao destino';
+      hudEyebrow = 'Veículo no Endereço';
+      hudTitle = `${profile.address.logradouro}, nº ${profile.address.numero}`;
+      hudCountdown = '0 min';
+      hudDist = 'no local';
+    } else if (diffMins <= approachWindowMins) {
+      // Dentro da janela final (ex.: 16:20 -> faltam 40 min para 17:00)
+      isArriving = true;
+      const ratio = 1 - (diffMins / approachWindowMins);
+      progress = Math.min(0.96, Math.max(0.22, 0.20 + ratio * 0.76));
+      const kmLeft = Math.max(0.4, (diffMins * 0.42)).toFixed(1).replace('.', ',');
+
+      badgeText = 'CHEGANDO';
+      etaPillText = `Chega em ${diffMins} min`;
+      hudEyebrow = 'Motorista a caminho';
+      hudTitle = `Indo para ${profile.address.logradouro}, nº ${profile.address.numero}`;
+      hudCountdown = `${diffMins} min`;
+      hudDist = `~${kmLeft} km restantes`;
+    } else {
+      // Ainda falta mais de 90 minutos (ex.: hoje para amanhã às 17:00)
+      const hoursLeft = Math.floor(diffMins / 60);
+      const minsRem = diffMins % 60;
+      const subtleWave = ((now.getSeconds() % 10) / 100);
+      progress = 0.16 + subtleWave;
+
+      badgeText = 'EM PREPARO DE ROTA';
+      etaPillText = `Amanhã · 17:00`;
+      hudEyebrow = 'Trajeto mapeado até seu CEP';
+      hudTitle = `${profile.address.logradouro}, nº ${profile.address.numero}`;
+      hudCountdown = hoursLeft > 0 ? `${hoursLeft}h ${pad2(minsRem)}m` : `${diffMins} min`;
+      hudDist = 'para chegada às 17:00';
+    }
+
+    // Atualiza posição real do caminhão ao longo da curva SVG
+    const routePath = $('routeBasePath');
+    const progPath = $('routeProgressPath');
+    const truck = $('truckMarker');
+
+    if (routePath && progPath && truck && routePath.getTotalLength) {
+      const totalLen = routePath.getTotalLength();
+      const currentLen = totalLen * progress;
+      const pt = routePath.getPointAtLength(currentLen);
+
+      progPath.style.strokeDasharray = `${currentLen} ${totalLen}`;
+      truck.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+    }
+
+    $('mapBadgeText').textContent = badgeText;
+    $('mapEtaPill').textContent = etaPillText;
+    $('mapHudEyebrow').textContent = hudEyebrow;
+    $('mapHudTitle').textContent = hudTitle;
+    $('mapHudCountdown').textContent = hudCountdown;
+    $('mapHudDist').textContent = hudDist;
+    $('mapPinLabel').textContent = `Nº ${profile.address.numero}`;
+
+    const badgeEl = $('mapLiveBadge');
+    const statEl = $('mapHudStat');
+    if (isArriving) {
+      badgeEl.classList.add('arriving');
+      statEl.classList.add('arriving');
+    } else {
+      badgeEl.classList.remove('arriving');
+      statEl.classList.remove('arriving');
+    }
+  }
+
+  function startMapLiveTicker() {
+    stopMapLiveTicker();
+    updateLiveMapSimulation(currentProfile);
+    mapTicker = setInterval(() => {
+      updateLiveMapSimulation(currentProfile);
+    }, 5000);
+  }
+
+  function stopMapLiveTicker() {
+    if (mapTicker) {
+      clearInterval(mapTicker);
+      mapTicker = null;
+    }
+  }
+
+  /* ---------- Cache Local (localStorage) ---------- */
   function saveProfileCache(profile) {
     try {
       localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(profile));
@@ -705,13 +1068,14 @@
   function renderHomeProfileCard() {
     const cached = loadProfileCache();
     const box = $('savedProfileBox');
-    if (!cached || !cached.code) {
+    if (!cached || !cached.code || !cached.address) {
       box.classList.remove('show');
       return;
     }
     currentProfile = cached;
     $('spCode').textContent = cached.code;
-    $('spDate').textContent = cached.keyGenerated ? 'QR Code & Chave salvos' : (cached.date || 'Salvo no cache');
+    $('spDate').textContent = `${cached.date} · ${cached.time}`;
+    $('spAddr').textContent = `${cached.address.logradouro}, nº ${cached.address.numero} - ${cached.address.localidade}/${cached.address.uf}`;
     box.classList.add('show');
   }
 
@@ -722,22 +1086,25 @@
       return;
     }
     activeCode = cached.code;
-    activeDriverPayload = cached.driverPayload || buildFictionalEmvCopiaECola(cached.code);
+    activeDriverPayload = cached.driverPayload || buildFictionalEmvCopiaECola(cached.code, cached.address.cepDigits);
     currentProfile = cached;
     renderResult(cached, true);
     showScreen('result');
+    startMapLiveTicker();
   }
 
   function refreshSchedule() {
-    if (!activeCode) return;
+    if (!activeCode || !currentProfile || !currentProfile.address) return;
     const updated = buildDynamicSchedule(
       activeCode,
-      currentProfile ? currentProfile.keyGenerated : false,
+      currentProfile.address,
+      currentProfile.keyGenerated,
       activeDriverPayload
     );
     saveProfileCache(updated);
     renderResult(updated, false);
-    toast('Previsão atualizada para amanhã!');
+    startMapLiveTicker();
+    toast('Rota recalculada com sucesso!');
   }
 
   function showScreen(id){
@@ -747,66 +1114,89 @@
     target.scrollTop = 0;
   }
 
-  $('trackInput').addEventListener('input', () => {
-    $('trackErr').style.display = 'none';
-  });
-
-  $('trackInput').addEventListener('keydown', e => {
-    if(e.key === 'Enter'){
-      e.preventDefault();
-      startTracking();
-    }
-  });
-
   const wait = ms => new Promise(r => setTimeout(r, ms));
 
   async function startTracking(){
-    const raw = $('trackInput').value.trim().toUpperCase();
-    const digest = await sha256Hex(raw);
+    const rawCode = $('trackInput').value.trim().toUpperCase();
+    const cepDigits = $('cepInput').value.replace(/\D/g, '');
+    const houseNum = $('numInput').value.trim().toUpperCase();
 
-    if(!raw || digest !== SECRET_CODE_HASH){
-      $('trackErr').style.display = 'flex';
+    const digest = await sha256Hex(rawCode);
+    if (!rawCode || digest !== SECRET_CODE_HASH) {
+      showFormError('Código exclusivo inválido. Verifique com a central.');
       $('trackInput').focus();
       return;
     }
 
-    const existing = loadProfileCache();
-    const alreadyGenerated = Boolean(existing && existing.code === raw && existing.keyGenerated);
-    const existingPayload = (existing && existing.code === raw && existing.driverPayload)
-      ? existing.driverPayload
-      : buildFictionalEmvCopiaECola(raw);
+    if (cepDigits.length !== 8) {
+      showFormError('Informe um CEP válido com 8 dígitos.');
+      $('cepInput').focus();
+      return;
+    }
 
-    activeCode = raw;
+    if (!houseNum) {
+      showFormError('Informe o número da casa ou apartamento.');
+      $('numInput').focus();
+      return;
+    }
+
+    const btn = $('btnTrackStart');
+    btn.disabled = true;
+
+    const cepInfo = await lookupCepFree(cepDigits);
+    btn.disabled = false;
+
+    if (!cepInfo) {
+      showFormError('CEP não encontrado. Verifique os números e tente novamente.');
+      $('cepInput').focus();
+      return;
+    }
+
+    const addressInfo = {
+      ...cepInfo,
+      numero: houseNum
+    };
+
+    const existing = loadProfileCache();
+    const sameOrderAndAddr = Boolean(
+      existing &&
+      existing.code === rawCode &&
+      existing.address &&
+      existing.address.cepDigits === cepDigits &&
+      existing.address.numero === houseNum
+    );
+
+    const alreadyGenerated = Boolean(sameOrderAndAddr && existing.keyGenerated);
+    const existingPayload = (sameOrderAndAddr && existing.driverPayload)
+      ? existing.driverPayload
+      : buildFictionalEmvCopiaECola(rawCode, cepDigits);
+
+    activeCode = rawCode;
     activeDriverPayload = existingPayload;
 
-    $('loadCodeDisplay').textContent = activeCode;
+    $('loadCodeDisplay').textContent = `${activeCode} · CEP ${addressInfo.cep}`;
     $('loadBar').style.width = '0%';
     showScreen('loading');
 
     const stages = [
-      { title: 'Atualizando...', sub: 'Verificando data e hora atuais do sistema...', pct: '35%' },
-      { title: 'Aguarde...', sub: 'Calculando previsão para o dia seguinte...', pct: '72%' },
-      { title: 'Rastreando encomenda...', sub: 'Salvando perfil e etapas no cache local...', pct: '100%' }
+      { title: 'Validando código...', sub: `Pedido ${activeCode} localizado na base...`, pct: '35%' },
+      { title: 'Mapeando endereço...', sub: `${addressInfo.logradouro}, nº ${houseNum} - ${addressInfo.localidade}/${addressInfo.uf}`, pct: '72%' },
+      { title: 'Calculando rota...', sub: 'Gerando mapa ao vivo e previsão de chegada...', pct: '100%' }
     ];
 
-    for(const st of stages){
+    for (const st of stages) {
       $('loadTitle').textContent = st.title;
       $('loadSub').textContent = st.sub;
       $('loadBar').style.width = st.pct;
-      await wait(850);
+      await wait(800);
     }
 
-    await wait(250);
-    const schedule = buildDynamicSchedule(activeCode, alreadyGenerated, activeDriverPayload);
+    await wait(220);
+    const schedule = buildDynamicSchedule(activeCode, addressInfo, alreadyGenerated, activeDriverPayload);
     saveProfileCache(schedule);
     renderResult(schedule, false);
     showScreen('result');
-
-    if (!alreadyGenerated) {
-      setTimeout(() => {
-        openFreeModal();
-      }, 250);
-    }
+    startMapLiveTicker();
   }
 
   function applyGeneratedKeyUI(payloadStr) {
@@ -833,10 +1223,16 @@
     $('resConsultStamp').textContent = data.consultStamp;
     $('resDate').textContent = data.date;
     $('resTime').textContent = data.time;
+    $('resTimeSub').textContent = data.timeWindow || 'Janela: 16:30 às 17:30';
     $('resRegion').textContent = data.region;
+
+    $('resAddressLine').textContent = `${data.address.logradouro}, nº ${data.address.numero}`;
+    $('resAddressCity').textContent = `${data.address.bairro} · ${data.address.localidade}/${data.address.uf} · CEP ${data.address.cep}`;
+    $('mapSubLabel').textContent = `CD Regional → ${data.address.bairro}`;
+
     $('cacheStatusText').textContent = fromCache
       ? 'Carregado do cache salvo neste aparelho'
-      : 'Perfil e etapas salvos no cache local';
+      : 'Rota e endereço salvos no cache local';
 
     $('routeTimeline').innerHTML = data.steps.map((s, idx) => `
       <div class="t-step ${s.state}">
@@ -858,7 +1254,7 @@
     $('pendingTag').style.background = 'var(--acc)';
     $('pendingTag').style.color = 'var(--accInk)';
     $('pendingTitle').textContent = 'Liberação exclusiva na entrega';
-    $('pendingDesc').innerHTML = 'Para garantir a segurança, gere seu <strong>QR Code e código copia e cola de validação</strong> vinculados ao pedido e envie ao entregador. Com ele, o entregador validará a entrega e enviará o <strong>QR Code exclusivo</strong> para leitura no ato do recebimento. <strong>O pagamento é realizado somente no ato da entrega.</strong>';
+    $('pendingDesc').innerHTML = 'Para garantir a segurança da entrega no seu endereço, gere seu <strong>QR Code e código copia e cola de validação</strong> vinculados ao pedido e envie ao entregador. No ato do recebimento, o entregador validará o protocolo com você.';
     $('pendingDesc').style.display = 'block';
 
     const btn = $('btnValidate');
@@ -908,7 +1304,10 @@
   }
 
   function shareToDriver(){
-    const msg = `Olá! Segue meu código de validação digital do pedido *${activeCode}* (NexCargo Logística):\n\n${activeDriverPayload}\n\nAguardo o QR Code exclusivo para leitura no ato da entrega.`;
+    const addrTxt = currentProfile && currentProfile.address
+      ? `\nEndereço: ${currentProfile.address.logradouro}, nº ${currentProfile.address.numero} - ${currentProfile.address.localidade}/${currentProfile.address.uf}`
+      : '';
+    const msg = `Olá! Segue meu código de validação digital do pedido *${activeCode}* (NexCargo Logística):${addrTxt}\n\n${activeDriverPayload}\n\nAguardo o QR Code exclusivo para leitura no ato da entrega.`;
     if(navigator.share){
       navigator.share({ title: 'Validação Digital · NexCargo Logística', text: msg }).catch(()=>{});
     } else {
@@ -917,16 +1316,8 @@
     }
   }
 
-  function openFreeModal(){
-    $('freeModal').classList.add('show');
-  }
-
-  function closeFreeModal(){
-    $('freeModal').classList.remove('show');
-  }
-
   function goHome(){
-    closeFreeModal();
+    stopMapLiveTicker();
     renderHomeProfileCard();
     showScreen('home');
   }
